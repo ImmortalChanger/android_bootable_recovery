@@ -87,7 +87,7 @@ int get_device_fb(const char* path, struct fb *fb)
 
     lseek(fd, offset, SEEK_SET);
 
-    if (read(fd, x ,fb->size) != fb->size) goto oops;
+    if (read(fd, x, fb->size) != (ssize_t)fb->size) goto oops;
 
     fb->data = x;
     close(fd);

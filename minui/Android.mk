@@ -23,7 +23,6 @@ LOCAL_SRC_FILES := \
     graphics.cpp \
     graphics_drm.cpp \
     graphics_fbdev.cpp \
-    graphics_overlay.cpp \
     resources.cpp
 
 LOCAL_C_INCLUDES := external/libcxx/include external/libpng
@@ -37,7 +36,8 @@ ifeq ($(TW_TARGET_USES_QCOM_BSP), true)
     else
       LOCAL_ADDITIONAL_DEPENDENCIES := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
     endif
-    LOCAL_C_INCLUDES += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
+    # The 3.4 kernel headers are old and must not shadow bionic's UAPI headers.
+    LOCAL_CFLAGS += -isystem $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
   else
     ifeq ($(TARGET_CUSTOM_KERNEL_HEADERS),)
       LOCAL_C_INCLUDES += $(LOCAL_PATH)/include
